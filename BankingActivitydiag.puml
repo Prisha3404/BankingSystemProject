@@ -1,0 +1,24 @@
+@startuml
+title Banking System - Withdrawal Activity Diagram
+
+start
+
+:Customer requests withdrawal;
+
+:ATM receives request;
+
+:ATM forwards to Account;
+
+if (Sufficient Balance?) then (Yes)
+  :Deduct amount from balance;
+  :Create Transaction record;
+  :Bank updates transaction history;
+  :Dispense cash to Customer;
+  stop
+else (No)
+  :Reject withdrawal;
+  :Notify Customer of insufficient funds;
+  stop
+endif
+
+@enduml

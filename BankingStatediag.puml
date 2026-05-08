@@ -1,0 +1,13 @@
+@startuml
+title Banking System - Account State Diagram
+
+[*] --> ACTIVE : account created
+
+ACTIVE --> FROZEN : suspicious activity / rule violation
+FROZEN --> ACTIVE : issue resolved / customer verified
+
+ACTIVE --> CLOSED : customer requests closure
+FROZEN --> CLOSED : account terminated by bank
+
+CLOSED --> [*] : end of lifecycle
+@enduml

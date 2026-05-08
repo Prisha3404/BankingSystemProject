@@ -1,0 +1,79 @@
+@startuml
+title Banking System - Class Diagram
+
+' Abstract Account class
+abstract class Account {
+  - accountNumber : String
+  - balance : double
+  + deposit(amount : double)
+  + withdraw(amount : double)
+  + getBalance() : double
+}
+
+' SavingsAccount inherits Account
+class SavingsAccount {
+  - interestRate : double
+  - minimumBalance : double
+  + withdraw(amount : double)
+  + calculateInterest() : double
+}
+
+' CurrentAccount inherits Account
+class CurrentAccount {
+  - overdraftLimit : double
+  + withdraw(amount : double)
+  + calculateInterest() : double
+}
+
+' Transaction immutable
+class Transaction {
+  - transactionId : String
+  - amount : double
+  - type : String
+  + getTransactionId() : String
+  + getAmount() : double
+  + getType() : String
+}
+
+' Customer aggregation
+class Customer {
+  - customerId : String
+  - name : String
+  - phone : String
+  - email : String
+  + addAccount(account : Account)
+  + removeAccount(account : Account)
+  + getAccounts() : List<Account>
+}
+
+' Bank composition
+class Bank {
+  - bankName : String
+  - customers : List<Customer>
+  - transactions : List<Transaction>
+  + recordTransaction(t : Transaction)
+  + listCustomers()
+}
+
+' ATM association
+class ATM {
+  + depositCash(account : Account, amount : double)
+  + withdrawCash(account : Account, amount : double)
+}
+
+' Employee association
+class Employees {
+  - employeeId : String
+  - name : String
+  + approveLoan(customer : Customer)
+}
+
+' Relationships
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+Customer o-- Account
+Bank *-- Customer
+Bank *-- Transaction
+ATM --> Account
+Employees --> Customer
+@enduml

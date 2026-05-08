@@ -1,0 +1,31 @@
+@startuml
+title Banking System - Sequence Diagrams
+
+== Deposit Flow ==
+actor Customer
+participant ATM
+participant Account
+participant Bank
+participant Transaction
+
+Customer -> ATM: depositCash(account, amount)
+ATM -> Account: deposit(amount)
+Account -> Bank: recordTransaction(t)
+Bank -> Transaction: create new Transaction
+Transaction --> Bank: transaction recorded
+Bank --> Customer: confirmation message
+
+== Withdrawal Flow ==
+actor Customer
+participant ATM
+participant Account
+participant Bank
+participant Transaction
+
+Customer -> ATM: withdrawCash(account, amount)
+ATM -> Account: withdraw(amount)
+Account -> Bank: recordTransaction(t)
+Bank -> Transaction: create new Transaction
+Transaction --> Bank: transaction recorded
+Bank --> Customer: confirmation message
+@enduml

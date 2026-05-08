@@ -1,0 +1,17 @@
+@startuml
+title Banking System - Use Case Diagram
+
+actor Customer
+
+rectangle "Banking System" {
+  usecase "Deposit Money" as UC1
+  usecase "Withdraw Money" as UC2
+  usecase "Transfer Funds" as UC3
+  usecase "Check Balance" as UC4
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+@enduml
